@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checks": [
+    "OpenStep project parses completely",
+    "Project root reference resolves",
+    "Every PBX object reference resolves",
+    "All five Swift files are in the project",
+    "File exists: CaptureProbeApp.swift",
+    "File exists: CaptureController.swift",
+    "File exists: CaptureSink.swift",
+    "File exists: CaptureRecord.swift",
+    "File exists: PCM16WaveWriter.swift",
+    "File exists: Info.plist",
+    "File exists: CaptureProbe.entitlements",
+    "File exists: PrivacyInfo.xcprivacy",
+    "Shared scheme targets resolve",
+    "App-only screen capture background mode declared",
+    "No microphone or camera permission is requested",
+    "Explicit single-scene SwiftUI manifest exists",
+    "Apple sample screen-recording entitlement is declared",
+    "Privacy manifest describes local-only, no-tracking operation",
+    "Deployment target is iOS27",
+    "Signing team remains unconfigured"
+  ],
+  "swiftSDKCompiled": false,
+  "signedIPAProduced": false,
+  "physicalDeviceCaptureValidated": false,
+  "reason": "Only structural checks ran; macOS/Xcode27 and real device validation are required."
+}

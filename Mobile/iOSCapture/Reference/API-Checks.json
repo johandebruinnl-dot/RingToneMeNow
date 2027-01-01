@@ -1,0 +1,131 @@
+{
+  "checkedDate": "2026-11-01",
+  "kind": "Primary Apple declaration/availability checks; not SDK compilation",
+  "entries": [
+    {
+      "title": "SCContentSharingPicker",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPicker",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 14.0.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "class SCContentSharingPicker"
+    },
+    {
+      "title": "showsMicrophoneControl",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPickerConfiguration-swift.struct/showsMicrophoneControl",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "var showsMicrophoneControl: Bool"
+    },
+    {
+      "title": "SCContentSharingPickerObserver",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCContentSharingPickerObserver",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 14.0.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "protocol SCContentSharingPickerObserver : NSObjectProtocol"
+    },
+    {
+      "title": "captureMicrophone",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamConfiguration/captureMicrophone",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 15.0.0 -"
+      ],
+      "declaration": "var captureMicrophone: Bool { get set }"
+    },
+    {
+      "title": "capturesAudio",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamConfiguration/capturesAudio",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 13.0.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "var capturesAudio: Bool { get set }"
+    },
+    {
+      "title": "channelCount",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamConfiguration/channelCount",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 13.0.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "var channelCount: Int { get set }"
+    },
+    {
+      "title": "excludesCurrentProcessAudio",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamConfiguration/excludesCurrentProcessAudio",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 13.0.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "var excludesCurrentProcessAudio: Bool { get set }"
+    },
+    {
+      "title": "sampleRate",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamConfiguration/sampleRate",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 13.0.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "var sampleRate: Int { get set }"
+    },
+    {
+      "title": "SCStreamDelegate",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamDelegate",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 12.3.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "protocol SCStreamDelegate : NSObjectProtocol"
+    },
+    {
+      "title": "SCStreamOutput",
+      "url": "https://developer.apple.com/documentation/ScreenCaptureKit/SCStreamOutput",
+      "availability": [
+        "iOS: 27.0.0 -",
+        "iPadOS: 27.0.0 -",
+        "macCatalyst: 18.2.0 -",
+        "macOS: 12.3.0 -",
+        "tvOS: 27.0.0 -",
+        "visionOS: 27.0.0 -"
+      ],
+      "declaration": "protocol SCStreamOutput : NSObjectProtocol"
+    }
+  ]
+}

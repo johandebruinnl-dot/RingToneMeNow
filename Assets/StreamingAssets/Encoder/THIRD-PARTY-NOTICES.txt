@@ -1,0 +1,47 @@
+RingToneMeNow uses LAME 3.100 for offline MP3 encoding.
+Copyright (c) the LAME project and the contributors named in its source files.
+Project: https://lame.sourceforge.io/
+
+LAME is distributed under the GNU Library General Public License, version 2
+or, at your option, any later version. See COPYING.LAME.txt for the full terms
+and LICENSE.LAME.txt for the upstream integration guidance.
+
+The unmodified Windows x64 libmp3lame.dll is distributed as a separate,
+replaceable shared library. The app uses the standard LAME encoding API and
+does not use LAME's decoding APIs. No modifications were made to LAME.
+
+The complete upstream LAME 3.100 source distribution, including its license,
+copyright notices, headers and build files, is included beside the library:
+    lame-3.100-source.tar.gz
+
+Users may rebuild and replace libmp3lame.dll with a compatible shared library.
+The app does not enforce the supplied DLL's hash or prohibit its replacement.
+Reverse engineering for debugging modifications to this LGPL library is
+permitted to the extent required by its license.
+
+Binary publisher and download:
+https://www.rarewares.org/mp3-lame-libraries.php
+https://www.rarewares.org/files/mp3/libmp3lame-3.100x64.zip
+This is the standard API library, not the Blade-style lame_enc.dll wrapper.
+
+Upstream source release:
+https://sourceforge.net/projects/lame/files/lame/3.100/lame-3.100.tar.gz/download
+The supplied source archive was obtained from VideoLAN's unmodified source
+mirror and verified against the SHA-256 published by the upstream release:
+https://download.videolan.org/pub/contrib/lame/lame-3.100.tar.gz
+
+SHA-256 values:
+libmp3lame.dll
+71dba147b6c16d8d0f012b8e657d52e12cb8796a659e1151200d0a6c8b04bce3
+lame-3.100-source.tar.gz
+ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e
+
+Build/replacement instructions: extract the source archive and consult
+INSTALL, Makefile.MSVC and vc_solution/. Build a Windows x64 shared library
+that exports the standard include/lame.h API with the C calling convention.
+Keep these notices, the license texts and the corresponding source with
+every distributed copy of this encoder package.
+
+MP3 is lossy. The encoder writes Info/LAME delay and padding metadata, but
+some players ignore that metadata and may add an audible gap at repetition.
+Exporting this file does not install a native phone ringtone.

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/RingToneMeNow/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="../../Assets/RingToneMeNow/Storage/*.cs" Link="Storage/%(Filename)%(Extension)" />
+    <Compile Include="../../Assets/RingToneMeNow/Export/*.cs" Link="Export/%(Filename)%(Extension)" />
+    <Compile Include="../../Assets/RingToneMeNow/Import/NativeFolderPicker.cs" Link="NativeFolderPicker.cs" />
+  </ItemGroup>
+</Project>

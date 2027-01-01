@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/RingToneMeNow/Core/*.cs" Link="Core/%(Filename)%(Extension)" />
+    <Compile Include="../../Assets/RingToneMeNow/Storage/SessionHistory.cs" Link="Storage/SessionHistory.cs" />
+    <Compile Include="../../Assets/RingToneMeNow/Storage/FullRecordingExportReferences.cs" Link="Storage/FullRecordingExportReferences.cs" />
+  </ItemGroup>
+</Project>

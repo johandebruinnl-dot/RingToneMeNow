@@ -1,0 +1,5 @@
+Run `dotnet run --project Tests/WaveformTests -- D:\RingToneMeNow`.
+
+The focused suite exercises frame-domain edge resizing, moving a selection from the mouse-down snapshot, forward/reverse new selections, source/minimum/29-second limits, small sources and coordinate rounding. It also commits a manual range through the real session store and checks that its ID, endpoints, source frame count and archived WAV bytes survive reopening. Test state is created only under `TestResults/WaveformSelection/`; no UI, live recording or playback is used.
+
+`WaveformSelection` accepts existing selections that already satisfy its duration constraints. Handle hit testing, overlapping-handle preference, mouse capture and GUI/screen coordinate conversion belong to the UI. Choose the closest edge on a mouse-down tie; the frame-domain operations do not infer which visual handle was intended. Fresh selections retain their anchor until the minimum length cannot fit at a source boundary, where the minimum range shifts just enough to fit.
