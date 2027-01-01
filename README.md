@@ -1,88 +1,143 @@
 # RingToneMeNow
 
-**Windows Preview 0.2.5 is installed and verified with waveform zoom and loop detection inside a manual selection.** Use the wheel or −/+ buttons to zoom, Fit selection or Show all to change the view, and Shift plus wheel or the scrollbar to pan. New range or Ctrl plus drag creates a range even when zoomed inside the old selection; Find loops in selection limits detection to that region. Logic, mouse, export, saved-session and installed-app checks passed, and the current recording and selection were preserved. Start the installed app with **RingToneMeNow Preview** on the Desktop to retain the current data directory. See [0.2.5 changes and qualification](Docs/Update-v0.2.5.md), [the 0.2.4 selection release](Docs/Update-v0.2.4.md) and [the 0.2.3 conversion release](Docs/Update-v0.2.3.md). The build is `Builds\Windows-v0.2.5-preview\RingToneMeNowPreview.exe`; its installer is `Builds\Installer\RingToneMeNowPreview025Setup.exe`.
+RingToneMeNow is a Windows Unity app for capturing computer playback, importing audio, finding repeatable loops, auditioning edits, and exporting short audio clips or ringtone files. Audio processing runs locally.
 
-The preview provides five-minute default / ten-minute optional capture, full-source WAV backups and recoverable loop/edit sessions, local/tentative music suggestions, a persistent export-folder chooser, MP3 quality controls, source information, and Save all ideas. The new conversion release adds real AAC-LC M4A/M4R output from imported MP3/WAV sources, alongside existing WAV/MP3 output. Choose the format, then **Convert whole file to M4A/M4R** for the complete source or **Save M4A/M4R to PC** for the selected loop. Whole M4A supports ten minutes; M4R and ringtone excerpts retain a separate 29-second limit. The separate legacy 0.1 app and existing audio files are preserved.
+The current desktop version is **Windows Preview 0.2.5**. The repository also contains a portable C# audio core and experimental Android and iPhone capture projects.
 
-See [0.2.2 changes and qualification](Docs/Update-v0.2.2.md), [the original preview guide](Docs/Update-v0.2.md), and [iPhone handoff status](Docs/iPhone-Handoff.md). Surviving-export recovery notes are stored locally under `Recovery/`. The Windows exports are locally verified; a successful iPhone audio import or ringtone registration has not been verified.
+## Platform status
 
-Build and run the silent integration checks for the current Preview with `Tools\Build-Preview.ps1` and `Tools\Test-Preview.ps1`. Both default to 0.2.5; use `-Version 0.2`, `-Version 0.2.1`, `-Version 0.2.2`, `-Version 0.2.3` or `-Version 0.2.4` for earlier build targets. `Tools\Test-Aac-Preview.ps1` remains the dedicated 0.2.3 AAC qualification command. Close the Preview build being replaced and any Unity editor using this project before building.
+| Component | Available now | Verification still needed |
+| --- | --- | --- |
+| Windows Preview 0.2.5 | Playback capture, MP3/WAV import, loop analysis, waveform editing and zoom, saved sessions, WAV/MP3/M4A/M4R export | Phone ringtone import, registration, and playback |
+| Android | Native capture prototype, controlled playback fixture, debug APK build scripts, host WAV tests | Installation, UI/lifecycle behavior, and capture from media apps or browsers on real devices |
+| iPhone/iPad | Experimental Swift source, Xcode project, structural checks, Mac build script | SDK compilation, Apple signing, installation, and recording on a device |
+| Shared audio core | Dependency-free analysis, loop rendering, waveform helpers, and WAV writing in a .NET Standard 2.1 library | Integration into the mobile capture prototypes and full mobile editor |
 
-The remainder of this README is the **legacy version 0.1 reference**. Its 60-second limit, demo button, and WAV-only export do not describe the preview.
+Windows capture, import, editing, export, and session behavior have recorded local validation results. Android APK compilation and signature checks passed, alongside 13 host WAV checks. The iPhone project has passed structural checks and source review. Detailed results and their limits are in the [desktop release notes](Docs/Update-v0.2.5.md) and [mobile capture guide](Docs/Mobile-Capture-Prototype.md).
 
-A local Unity desktop app for recording Windows playback and finding short musical loops. It also imports your own audio and video files. The first increment targets Windows and can be installed for the current Windows user.
+## Build and run the Windows preview
 
-## Start the app
+Use a Windows x64 computer with **Unity 6000.6.5f1** and Windows build support for the Mono scripting backend. The pinned editor version is recorded in [ProjectVersion.txt](ProjectSettings/ProjectVersion.txt).
 
-If a build has already been made, open `Builds\Windows\RingToneMeNow.exe`, or run:
-
-```powershell
-.\Tools\Launch.ps1
-# Open a file immediately:
-.\Tools\Launch.ps1 -File 'C:\Music\my song.mp3'
-```
-
-For installation, run `Builds\Installer\RingToneMeNowSetup.exe`. It installs under `%LOCALAPPDATA%\Programs\RingToneMeNow`, creates a Start menu entry, and supports uninstall through Windows Installed apps. It needs no administrator rights, and the installed app runs without the Unity editor. An alternative script install is available:
+Download or clone this repository, open PowerShell in its root folder, and close any Unity editor or preview process using the project before building.
 
 ```powershell
-.\Tools\Install-Local.ps1 -Launch
+.\Tools\Build-Preview.ps1
 ```
 
-The script installation has its own `Uninstall-Local.ps1` in the installed folder. Close the app before uninstalling. Exported audio is stored separately and preserved.
-
-## Use it
-
-1. Select **Start recording playback**, then play music in another Windows app. The native Windows loopback recorder captures the default multimedia output device's mix; it does not record a microphone. The app shows the selected output device and level meter. Sounds from other apps on that output are included too.
-2. Select **Stop & review recording**, then **Play recording** or **Find loop ideas**. Recording stops automatically after 60 seconds. Alternatively, select **Choose local MP3 / MP4 / WAV** to import a file. A full-path entry is available as a fallback. MP4 extracts the first audio track at approximately playback speed. Progress and cancellation remain available.
-3. Select a ranked candidate, then play its repeated preview. The analysis estimates a beat grid, compares musical texture around boundaries, measures the sample seam, and favors complete bar lengths. Tempo and bar counts assume 4/4; they are suggestions to audition.
-4. Adjust the start and end with the range controls or precise time fields. Keep the optional 12 ms seam crossfade if it improves the result. The crossfade slightly shortens the output.
-5. Export the selected range as **PCM16 WAV**. Open the export folder from the app.
-
-The default maximum selection is 29 seconds. Silence and weakly rhythmic input produce an explanatory result instead of a claim that arbitrary chunks are good loops. Detection is a heuristic: vocals, changing tempo, odd meters, and complex arrangements can need manual adjustment. Neither this crossfade nor Unity preview proves that a phone's ringtone player will repeat without a gap.
-
-MP3/WAV import and Windows playback capture passed their current runtime checks. MP4 extracts real audio and produces loop suggestions, but its timing/pitch qualification has **not passed**: a known 16-second H.264/AAC fixture yielded approximately 16.53 seconds of non-silent PCM on this machine. Use MP3/WAV or the playback recording flow for the qualified path while the MP4 decoder issue is investigated.
-
-Only WAV export is implemented. There is no MP3, AAC, or M4R encoder in this increment. Exporting a file does not select or install a phone ringtone. Windows system playback capture uses WASAPI loopback. Mobile system capture, phone transfer, ringtone installation, native mobile file pickers, and mobile release packaging remain later work. Processing and recording stay on this computer.
-
-System capture listens to the output selected when recording starts. Play the music through that output, keep its device connected, and use the meter to check for signal. Changing output devices during recording requires a new capture. Idle or silent output produces a no-playback message. Surround output is downmixed to stereo.
-
-Exports go to Unity's persistent data folder. On this Windows build the usual location is `%USERPROFILE%\AppData\LocalLow\RingToneMeNow\RingToneMeNow\Exports`. A JSON file alongside each WAV records the source range and render settings.
-
-## Build
-
-Open this folder with **Unity 6000.6.5f1**. Use **RingToneMeNow → Prepare app scene**, then Play. Or create the Windows player and optional installer from PowerShell:
+The script defaults to Preview 0.2.5 and the standard Unity Hub installation path. For a different editor location, replace the placeholder with the full path to `Unity.exe`.
 
 ```powershell
-.\Tools\Build-Windows.ps1
-.\Tools\Package-Installer.ps1
-# Both steps together:
-.\Tools\Build-Windows.ps1 -Installer
+.\Tools\Build-Preview.ps1 -UnityPath '<full-path-to-Unity.exe>'
 ```
 
-Close any other Unity editor using the project before a batch build. Override `-UnityPath` if the editor is installed elsewhere. The packaging script uses Inno Setup 6; override `-Compiler` if needed. Build logs go to `TestResults\build-windows.log`.
+Launch the resulting application.
 
-The current machine has Windows standalone and Android modules, including Android SDK/NDK/OpenJDK. An iOS module and a macOS/Xcode signing environment are not present. This does not constitute a tested Android or iPhone build. The sample analysis and WAV rendering live in dependency-free C# under `Assets\RingToneMeNow\Core` so they can be reused by mobile UI/import adapters.
+```powershell
+& .\Builds\Windows-v0.2.5-preview\RingToneMeNowPreview.exe
+```
 
-## Validate
+Keep the complete `Builds/Windows-v0.2.5-preview/` folder together when moving or sharing the application. The executable needs its companion data folder, Unity runtime libraries, and other generated files. Build logs are written to `TestResults/build-preview.log`. Build output and Unity caches are generated locally and excluded from version control.
 
-The core algorithm has a standalone .NET test runner:
+You can also open the project in Unity and choose **RingToneMeNow → Build waveform zoom and selected-region detection release**. Earlier preview targets remain available through the build script's `-Version` parameter. `Tools/Build-Windows.ps1` builds the older desktop target.
+
+### Optional installer
+
+After building the preview, install Inno Setup 6 and compile its installer script. This command uses Inno Setup's default per-user installation location.
+
+```powershell
+& (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe') .\Tools\RingToneMeNowPreview025.iss
+```
+
+For another Inno Setup location, invoke that installation's `ISCC.exe` with the same project-relative `.iss` file. The result is `Builds/Installer/RingToneMeNowPreview025Setup.exe`. It installs the preview for the current Windows user and creates a Start menu entry.
+
+## Use the Windows app
+
+1. Select **Start recording playback**, play audio through the displayed Windows output device, then select **Stop & review recording**. Capture defaults to five minutes, with one-minute and ten-minute options. WASAPI loopback captures the output mix, so other audible apps on that output are included.
+2. Alternatively, choose **Open audio file... (Browse)** to import an MP3 or WAV. Imports support sources up to ten minutes, subject to file and decoded-audio limits.
+3. Audition a suggested loop or draw your own range on the waveform. Drag either grip to trim the range, drag its highlight to move it, or use the time fields for precise edits. **New range** and Ctrl plus drag create a fresh selection.
+4. Zoom with the mouse wheel or −/+ buttons. Use **Fit selection**, **Show all**, Shift plus wheel, or the scrollbar to navigate. Close zoom displays individual samples. **Find loops in selection** searches within a manual range of at least 4.5 seconds, and **Find loops in full recording** searches the complete source.
+5. Use **Play repeating loop** to audition the result, adjust the optional 12 ms seam crossfade, choose an export format, and select **Save … to PC**. **Save all** exports the suggested ideas, and **Open exports folder** opens the selected destination.
+
+Loop detection estimates musical repetition and tempo. Changing tempo, vocals, unusual meters, or weak rhythm can require manual selection and auditioning. A short or unsuitable selection can produce no suggestions.
+
+### Export formats and storage
+
+| Output | Available behavior |
+| --- | --- |
+| WAV | PCM16 loop exports and full-source backups |
+| MP3 | Loop and full-recording saves, with 128, 192, or 320 kbps quality choices |
+| M4A | AAC-LC loop exports and whole-source conversion up to ten minutes |
+| M4R | AAC-LC ringtone files up to 29 seconds, including whole-source conversion when the source fits that limit |
+
+Ringtone excerpts in every format are limited to 29 seconds. Complete WAV, MP3, and M4A saves use the separate full-recording path. MP3 encoding uses the bundled LAME library, and AAC encoding uses Windows Media Foundation. Encoder source, licenses, and attribution are included in [the encoder dependency directory](Tools/encoder-dependency/README.md).
+
+Full-source WAV backups and recoverable edit sessions use local app data storage outside the checkout by default. The export-folder chooser remembers your selected destination. **Recent recordings / sessions**, **Open recordings folder**, and **Open exports folder** provide access from the app. Personal recordings and recovery backups are excluded from this repository.
+
+Windows M4R encoding has been verified. Transferring an exported file to an iPhone, registering it as a system ringtone, and confirming ringtone playback still need a device test. See the [AAC/M4R release notes](Docs/Update-v0.2.3.md) for the current format behavior. The [iPhone handoff notes](Docs/iPhone-Handoff.md) contain earlier transfer investigations.
+
+MP4 import remains experimental because timing qualification found a duration mismatch. Unity MP3 reimport also has a documented duration discrepancy, described in the [MP3 reimport investigation](Docs/MP3-Reimport-Investigation.md). M4A input/reimport remains outside the qualified input paths. Phone playback may introduce gaps even when the desktop preview repeats smoothly.
+
+## Mobile development
+
+### Android capture prototype
+
+The native Java prototype records up to 30 seconds of eligible app playback into private WAV storage, with explicit capture consent, playback, sharing, and interrupted-file recovery. It targets Android 10/API 29 and later, with compile/target API 36. A separate controlled playback app provides capture-allowed and capture-blocked test cases.
+
+On Windows, install Unity's Android build support with its SDK and OpenJDK. The scripts default to the AndroidPlayer tools bundled with Unity 6000.6.5f1 and require SDK platform 36 and build-tools 36.0.0. Pass `-AndroidPlayer` to use another compatible AndroidPlayer directory.
+
+```powershell
+.\Mobile\AndroidCapture\Build.ps1
+.\Mobile\AndroidCapture\Test-WaveFile.ps1
+.\Mobile\AndroidCapture\Build.ps1 -ProjectRoot .\Mobile\CaptureFixtureAndroid -OutputApk .\Mobile\CaptureFixtureAndroid\out\CaptureTestSource-debug.apk
+```
+
+The recorder APK is written to `Mobile/AndroidCapture/out/RingToneMeNowCapture-debug.apk`. The script creates a local development signing key and verifies the APK's signature and alignment. Generated APKs, keys, and build folders are ignored by Git.
+
+The prototype still needs device testing for consent, background behavior, stopping, recovery, and media-app/browser capture. Source-app policies and protected content can prevent capture. Mobile waveform editing, loop analysis integration, conversion, and ringtone installation remain future work. See the [Android project guide](Mobile/AndroidCapture/README.md) and [controlled playback fixture](Mobile/CaptureFixtureAndroid/README.md).
+
+### iPhone/iPad capture experiment
+
+The Swift project contains a proposed capture flow, private WAV storage, playback, sharing, and recovery. Its source currently declares an iOS/iPadOS 27.0 deployment target, and its build script requires a macOS host with Xcode 27+ and an iOS 27 SDK. Those SDK/API assumptions still need a real Xcode build.
+
+From a Mac checkout, run the unsigned compilation step.
+
+```bash
+cd Mobile/iOSCapture
+bash Tools/build-macos.sh --compile-only
+```
+
+Device installation requires a configured Apple signing team and a provisioning profile that permits the project's requested entitlement. SDK compilation, signing, installation, and capture from media apps or browsers remain unverified. The [iPhone project guide](Mobile/iOSCapture/README.md) explains archive options and device checks.
+
+### Shared audio core
+
+The portable .NET Standard 2.1 library links the original C# files under `Assets/RingToneMeNow/Core`. With the .NET SDK installed, build it from the repository root.
+
+```powershell
+dotnet build .\Mobile\Shared\RingToneMeNow.Audio.csproj --configuration Release
+```
+
+It covers decoded PCM, loop detection/rendering, WAV writing, waveform selection, zoom/pan coordinates, and peak envelopes. Connecting that library to the native capture prototypes and implementing the complete mobile editor are outstanding steps. See the [mobile foundation guide](Mobile/README.md) and [port plan](Docs/Mobile-Port.md).
+
+## Tests and source layout
+
+The standalone C# tests use the .NET 8 SDK. From the repository root, run core checks and the built-preview integration checks.
 
 ```powershell
 dotnet run --project .\Tests\CoreTests
+.\Tools\Test-Preview.ps1
 ```
 
-Create actual compressed import fixtures with Python and an FFmpeg development executable:
+Build the preview before running its integration script. The preview checks use generated audio and run silently. Additional test projects cover sessions, range analysis, waveform editing/zoom, imports, file pickers, and encoding. Python and development FFmpeg/ffprobe are used by fixture generation and independent codec verification. Capture tests play generated audio through the Windows output device. See [fixture setup](Docs/Fixtures.md), [the validation record](Docs/Validation.md), and [Preview 0.2.5 qualification](Docs/Update-v0.2.5.md).
 
-```powershell
-.\Tools\Generate-Fixtures.ps1 -FfmpegPath C:\path\to\ffmpeg.exe
-.\Tools\Test-Player.ps1
-.\Tools\Test-Capture.ps1
-```
+| Directory | Contents |
+| --- | --- |
+| `Assets/RingToneMeNow/` | Unity UI, audio core, Windows capture/import/export, storage, and editor build commands |
+| `Assets/StreamingAssets/Encoder/` | Bundled MP3 encoder, source archive, and license notices |
+| `Packages/`, `ProjectSettings/` | Unity dependencies and project configuration |
+| `Mobile/` | Shared audio project and native capture experiments |
+| `Tools/` | Build, installer, fixture, and validation scripts |
+| `Tests/` | Standalone test projects and independent export checks |
+| `Docs/` | Release notes, validation history, and platform investigations |
 
-The encoder is used only to generate test files; the app does not depend on FFmpeg. The import player test keeps graphics and audio enabled and takes at least the combined video duration. Its report is `Tools\Fixtures\player-smoke.json`; its log is `TestResults\player-smoke.log`. The capture test builds a separate WinMM playback helper and plays the generated fixture through Windows output while the actual Unity player records WASAPI loopback. It writes `TestResults\capture-smoke.json` and `TestResults\capture-smoke.log`, plus `TestResults\captured-recording.wav` and `TestResults\captured-loop.wav`. See [fixture details](Docs/Fixtures.md) and [validation record](Docs/Validation.md). Generated files and local tools are ignored by version control.
-
-## Decoder implementation
-
-MP3/WAV use `UnityWebRequestMultimedia.GetAudioClip` with `compressed=false` and `streamAudio=false`; loading and the `GetData` return value are checked before analysis. Unity documents that streamed clips do not expose samples through [AudioClip.GetData](https://docs.unity.com/en-us/engine/6000.0/script-reference/unityengine/audioclip/getdata).
-
-MP4 is a separate container route. A `VideoPlayer` uses [APIOnly audio output](https://docs.unity.com/en-us/engine/6000.6/script-reference/unityengine/video/videoaudiooutputmode/apionly) and consumes raw audio through an [AudioSampleProvider](https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/experimental/audio/audiosampleprovider). Supported codecs depend on the operating system. Corrupt media, missing audio, timeouts, sample overflow, and unsupported codecs are surfaced as errors. This early version accepts sources up to five minutes and 64 MB, with an additional decoded-sample limit. Decoder allocations can occur before the decoded length is known; these limits are not a strict bound on peak process memory.
+`Builds/`, `TestResults/`, `Recovery/`, Unity caches, and local generated mobile outputs are excluded from version control. Historical documents refer to local evidence and build artifacts that must be regenerated or retained separately.
