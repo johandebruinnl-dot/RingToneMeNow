@@ -21,6 +21,7 @@
 *.sln
 *.slnx
 !Tests/**/*.csproj
+!Mobile/Shared/*.csproj
 *.user
 *.pidb
 *.pdb

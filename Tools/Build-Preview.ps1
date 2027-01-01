@@ -6,6 +6,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $taskProjectPath = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $taskLog = Join-Path $taskProjectPath 'TestResults\build-preview.log'
+New-Item -ItemType Directory -Path (Split-Path -Parent $taskLog) -Force | Out-Null
 $taskBuilds = @{
     '0.2' = @{ Method = 'BuildPreview'; Marker = 'RINGTONE_PREVIEW_BUILD_OK'; Output = 'Builds\Windows-v0.2-preview\RingToneMeNowPreview.exe' }
     '0.2.1' = @{ Method = 'BuildBrowseFix'; Marker = 'RINGTONE_BROWSE_FIX_BUILD_OK'; Output = 'Builds\Windows-v0.2.1-preview\RingToneMeNowPreview.exe' }
